@@ -1,3 +1,6 @@
+"""Senses red objects and picks them up with a Dobot Magician robotic arm."""
+
+
 import cv2
 import numpy as np
 from serial.tools import list_ports
@@ -5,8 +8,10 @@ import keyboard
 import time
 import pydobot 
 
+#Magician lite robot arm is connected to COM9, but you may need to change this
 device = pydobot.Dobot(port='COM9', verbose=False)
 
+#move to home position
 device.move_to(250, 0, 145, 1.00, wait=True)
 device.grip(False)
 
